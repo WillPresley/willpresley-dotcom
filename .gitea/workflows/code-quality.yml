@@ -75,9 +75,9 @@ jobs:
             - name: Install Ruby & Build Tools
               run: |
                   if [ "$(id -u)" -eq 0 ]; then
-                    apt-get update && apt-get install -y --no-install-recommends ruby-full build-essential
+                    apt-get update && apt-get install -y --no-install-recommends ruby-full bundler build-essential
                   else
-                    sudo apt-get update && sudo apt-get install -y --no-install-recommends ruby-full build-essential
+                    sudo apt-get update && sudo apt-get install -y --no-install-recommends ruby-full bundler build-essential
                   fi
                   ruby -v
                   bundle -v

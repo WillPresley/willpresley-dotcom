@@ -34,9 +34,9 @@ jobs:
             - name: Install Ruby, Build Tools, Rsync & OpenSSH
               run: |
                   if [ "$(id -u)" -eq 0 ]; then
-                    apt-get update && apt-get install -y --no-install-recommends ruby-full build-essential rsync openssh-client
+                    apt-get update && apt-get install -y --no-install-recommends ruby-full bundler build-essential rsync openssh-client
                   else
-                    sudo apt-get update && sudo apt-get install -y --no-install-recommends ruby-full build-essential rsync openssh-client
+                    sudo apt-get update && sudo apt-get install -y --no-install-recommends ruby-full bundler build-essential rsync openssh-client
                   fi
                   ruby -v
                   bundle -v
