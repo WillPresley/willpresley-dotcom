@@ -72,10 +72,11 @@ jobs:
             - name: Checkout Repository
               uses: actions/checkout@v7
 
-            - name: Setup Ruby
+            - name: Setup Ruby & Install Gems
               uses: ruby/setup-ruby@v1
               with:
                   ruby-version: "3.3"
+                  bundler-cache: true
 
             - name: Check Ruby Plugin Syntax (Ruby 3.3)
               run: |
@@ -83,38 +84,7 @@ jobs:
                     ruby -c "$f"
                   done
 
-            # The repo has no Gemfile (the server keeps its own), so one is generated outside the workspace
-            - name: Install Jekyll & Plugin Gems
-              run: |
-                  TEMP_DIR="${RUNNER_TEMP:-/tmp}"
-                  cat > "$TEMP_DIR/Gemfile" <<'EOF'
-                  source "https://rubygems.org"
-                  gem "jekyll", "~> 4.3"
-                  gem "kramdown-parser-gfm"
-                  gem "rouge"
-                  gem "webrick"
-                  gem "rexml"
-                  gem "nokogiri"
-                  gem "classifier-reborn"
-                  gem "jekyll-target-blank"
-                  gem "jekyll-inline-svg"
-                  EOF
-                  echo "BUNDLE_GEMFILE=$TEMP_DIR/Gemfile" >> "$GITHUB_ENV"
-                  BUNDLE_GEMFILE="$TEMP_DIR/Gemfile" bundle install --jobs 4
-
-            # head.html hashes CSS via the hardcoded server path /home/will/jekyll, so the checkout is linked there
-            - name: Link Checkout to Server Path
-              run: |
-                  if [ "$(id -u)" -eq 0 ]; then
-                    mkdir -p /home/will
-                    ln -sfn "$PWD" /home/will/jekyll
-                  elif command -v sudo >/dev/null 2>&1; then
-                    sudo mkdir -p /home/will
-                    sudo ln -sfn "$PWD" /home/will/jekyll
-                  fi
-
-            # _config.yml 'source' is a server path, so the checkout is passed explicitly
             - name: Build Site
               run: |
                   TEMP_DIR="${RUNNER_TEMP:-/tmp}"
-                  bundle exec jekyll build --source . --destination "$TEMP_DIR/_site" --trace
+                  bundle exec jekyll build --destination "$TEMP_DIR/_site" --trace

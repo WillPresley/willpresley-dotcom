@@ -1,0 +1,114 @@
+name: Build and Deploy Site
+
+on:
+    workflow_dispatch:
+        inputs:
+            target:
+                description: "Deployment target (use staging for testing before enabling production)"
+                required: true
+                default: "staging"
+                type: choice
+                options:
+                    - staging
+                    - production
+    # Uncomment after verifying staging deploys via workflow_dispatch:
+    # push:
+    #     branches: ["main"]
+
+concurrency:
+    group: deploy-${{ github.ref }}
+    cancel-in-progress: false
+
+permissions:
+    contents: read
+
+jobs:
+    build-and-deploy:
+        name: Build & Deploy to VPS
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout Repository
+              uses: actions/checkout@v7
+
+            - name: Setup Ruby & Cache Gems
+              uses: ruby/setup-ruby@v1
+              with:
+                  ruby-version: "3.3"
+                  bundler-cache: true
+
+            - name: Build Production Site
+              env:
+                  JEKYLL_ENV: production
+              run: |
+                  TEMP_DIR="${RUNNER_TEMP:-/tmp}"
+                  bundle exec jekyll build --destination "$TEMP_DIR/_site" --trace
+
+            - name: Smoke Check Build Output
+              run: |
+                  TEMP_DIR="${RUNNER_TEMP:-/tmp}"
+                  SITE_DIR="$TEMP_DIR/_site"
+                  test -f "$SITE_DIR/index.html"
+                  test -f "$SITE_DIR/projects/index.html"
+                  test -f "$SITE_DIR/projects/ev_ou-cas/index.html"
+                  test -f "$SITE_DIR/projects/integratedservice/index.html"
+                  test -f "$SITE_DIR/sitemap.xml"
+                  test -f "$SITE_DIR/feed.xml"
+                  test -f "$SITE_DIR/feed.json"
+                  test -d "$SITE_DIR/blog/tag"
+
+            - name: Ensure Rsync & OpenSSH Client
+              run: |
+                  if ! command -v rsync >/dev/null 2>&1 || ! command -v ssh >/dev/null 2>&1; then
+                    if [ "$(id -u)" -eq 0 ]; then
+                      apt-get update && apt-get install -y --no-install-recommends rsync openssh-client
+                    else
+                      sudo apt-get update && sudo apt-get install -y --no-install-recommends rsync openssh-client
+                    fi
+                  fi
+
+            - name: Configure Deploy SSH Key
+              env:
+                  SSH_PRIVATE_KEY: ${{ secrets.VPS_DEPLOY_KEY }}
+                  VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+              run: |
+                  if [ -z "$SSH_PRIVATE_KEY" ] || [ -z "$VPS_KNOWN_HOSTS" ]; then
+                    echo "Missing VPS_DEPLOY_KEY or VPS_KNOWN_HOSTS secret." >&2
+                    exit 1
+                  fi
+                  mkdir -p "$HOME/.ssh"
+                  chmod 700 "$HOME/.ssh"
+                  printf '%s\n' "$SSH_PRIVATE_KEY" > "$HOME/.ssh/id_deploy"
+                  chmod 600 "$HOME/.ssh/id_deploy"
+                  printf '%s\n' "$VPS_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+                  chmod 644 "$HOME/.ssh/known_hosts"
+
+            - name: Rsync Built Site to VPS
+              env:
+                  VPS_USER: ${{ secrets.VPS_USER }}
+                  VPS_HOST: ${{ secrets.VPS_HOST }}
+                  VPS_PORT: ${{ secrets.VPS_PORT }}
+                  TARGET_INPUT: ${{ inputs.target }}
+              run: |
+                  TEMP_DIR="${RUNNER_TEMP:-/tmp}"
+                  SITE_DIR="$TEMP_DIR/_site"
+
+                  if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "$TARGET_INPUT" = "staging" ]; then
+                    DEST_DIR="${{ secrets.VPS_STAGING_DIR }}"
+                  else
+                    DEST_DIR="${{ secrets.VPS_PROD_DIR }}"
+                  fi
+
+                  if [ -z "$VPS_USER" ] || [ -z "$VPS_HOST" ] || [ -z "$VPS_PORT" ] || [ -z "$DEST_DIR" ]; then
+                    echo "Missing one or more VPS_* secrets." >&2
+                    exit 1
+                  fi
+
+                  rsync -rlptvz --delete --delay-updates \
+                    --exclude "google1482399d71dc90a7.html" \
+                    -e "ssh -p $VPS_PORT -i $HOME/.ssh/id_deploy -o StrictHostKeyChecking=yes" \
+                    "$SITE_DIR/" "${VPS_USER}@${VPS_HOST}:${DEST_DIR%/}/"
+
+            - name: Clean Up SSH Key
+              if: always()
+              run: rm -rf "$HOME/.ssh"

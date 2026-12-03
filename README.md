@@ -42,16 +42,13 @@ Primary config lives in `_config.yml`.
 
 ### 1) Prerequisites
 
-- Ruby (current stable)
-- RubyGems
-- Jekyll
+- Ruby (3.3+)
+- Bundler
 
-If Bundler is available and you add a Gemfile, use Bundler workflow. This repo currently does not include a Gemfile.
-
-### 2) Install Jekyll (global)
+### 2) Install dependencies
 
 ```bash
-gem install jekyll bundler
+bundle install
 ```
 
 ### 3) Run the site locally
@@ -59,17 +56,15 @@ gem install jekyll bundler
 From the repository root:
 
 ```bash
-jekyll serve --source . --livereload
+bundle exec jekyll serve --livereload
 ```
 
 Then open `http://127.0.0.1:4000`.
 
-Note: `_config.yml` contains a machine-specific `source` path used for deployment workflow. Passing `--source .` ensures local builds use this checkout.
-
 ### 4) Production build (local check)
 
 ```bash
-jekyll build --source .
+JEKYLL_ENV=production bundle exec jekyll build
 ```
 
 Generated output goes to `_site/` unless overridden.
@@ -84,22 +79,21 @@ Generated output goes to `_site/` unless overridden.
 ### Projects
 
 - Add new collection documents to `_projects/`.
-- Existing plugin logic generates project permalinks and previous/next navigation.
+- Collection pages use Jekyll's native `projects` collection (`/projects/:name/`), with the index page at `projects.md`.
 
 ## Styling and Scripts
 
-- Edit SCSS in `_sass/` (entrypoint: `_sass/screen.scss`).
+- Edit SCSS in `_sass/` (entrypoint: `_sass/screen.scss`, theme CSS custom properties in `_sass/_themes.scss`).
 - Compiled assets are committed under `css/`.
-- Theme toggle behavior is implemented in `js/theme-switch.js` (and minified build files in `js/`).
-- Optional style lint config is in `.stylelintrc.json`.
+- Theme toggle behavior (System / Dark / Light) uses CSS custom properties with `data-theme` on `<html>` (`_includes/head.html`, `_layouts/default.html`, and `js/theme-switch.js`).
+- Style lint config is in `.stylelintrc.json`.
 
 ## Notable Customizations
 
-- `tags.rb`: Generates per-tag blog index pages
-- `spicy_collections.rb`: Custom project collection permalink/navigation helpers
-- `sri.rb`: Supports Subresource Integrity hashing in templates
-- `sitemap_generator.rb`: Custom sitemap generation
-- `remove_from_rss.rb`: Excludes selected content from RSS output
+- `jekyll-archives`: Generates per-tag blog index pages (`/blog/tag/:name/`)
+- `jekyll-sitemap`: Generates `sitemap.xml`
+- `_plugins/sri.rb`: Supports Subresource Integrity hashing (`sha512`, etc.) and `sha1text` IDs in templates
+- `_plugins/remove_from_rss.rb`: Strips `.hide-from-rss` blocks from RSS output (`feed.xml`)
 
 ## Current Repository Snapshot
 

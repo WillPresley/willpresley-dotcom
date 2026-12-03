@@ -15,10 +15,9 @@ author:
 name: "WillPresley.com"
 
 # Build Settings
-source: /home/will/jekyll
 # destination: <HIDDEN IN BUILD SCRIPT>
 encoding: UTF-8
-exclude: [config.rb, README.md]
+exclude: [config.rb, README.md, node_modules, Gemfile, Gemfile.lock]
 keep_files: [google1482399d71dc90a7.html]
 timezone: America/New_York
 
@@ -42,20 +41,22 @@ lsi: true
 
 collections:
   projects:
-    refname: proj
     output: true
+    permalink: /projects/:name/
 
 plugins:
   - jekyll-target-blank
   - jekyll-inline-svg
+  - jekyll-sitemap
+  - jekyll-archives
 
-# Sitemap Settings
-sitemap:
-  exclude:
-    - "/feed.xml"
-  include_posts:
-    - "/index.html"
-    - "/blog.md"
+# Archive Settings
+jekyll-archives:
+  enabled:
+    - tags
+  layout: blog_by_tag
+  permalinks:
+    tag: "/blog/tag/:name/"
 
 svg:
   optimize: true

@@ -1,0 +1,114 @@
+/*
+ * Project Name: WillPresley.com Theme Tokens
+ * Description: CSS Custom Properties for Light, Dark, and System themes
+ */
+
+@mixin theme-light {
+    --bg-page: #{$offwhite};
+    --text-primary: #{$body-text-color};
+    --text-meta: #{$mid-grey};
+    --border-color: #{$light-grey};
+
+    --brand-color: #{$blue};
+    --brand-strong-color: #{$orange};
+    --heading-color: #{$blue};
+    --heading-h3-color: #{$orange};
+
+    --link-color: #{$orange};
+    --link-hover: #{darken( $orange, $orange-link-darken )};
+    --link-more-color: #{tint( $orange, 20% )};
+    --link-more-hover: #{$orange};
+    --nav-hover-border: #{darken( $orange, $orange-link-darken )};
+
+    --back-to-top-bg: #{$blue};
+    --back-to-top-hover: #{$blue-light};
+    --back-to-top-text: #{$offwhite};
+
+    --footer-text: #{$body-text-color};
+    --footer-credits-text: #{$mid-grey};
+    --footer-credits-hover: #{darken( $mid-grey, 12% )};
+    --footer-svg-invert: 0;
+
+    --code-bg: #272822;
+
+    --isso-input-bg: #{$white};
+    --isso-input-border: #{$light-grey};
+    --isso-input-shadow: none;
+    --isso-input-focus-border: #{$orange};
+    --isso-meta-color: #{$grey};
+    --isso-meta-hover: #{$mid-grey};
+    --isso-author-color: #{$mid-grey};
+    --isso-btn-bg: #DDD;
+    --isso-btn-hover: #CCC;
+    --isso-btn-active: #BBB;
+    --isso-btn-border: transparent;
+    --isso-btn-text: #{$body-text-color};
+    --isso-preview-bg: repeating-linear-gradient( -45deg, #F8F8F8, #F8F8F8 10px, #FFF 10px, #FFF 20px );
+    --isso-preview-bg-color: #F8F8F8;
+    color-scheme: light;
+}
+
+@mixin theme-dark {
+    --bg-page: #{$dark-theme-background};
+    --text-primary: #{$dark-theme-body-text};
+    --text-meta: #{darken( $dark-theme-body-text, 10% )};
+    --border-color: #{$dark-theme-gray};
+
+    --brand-color: #{$dark-theme-teal};
+    --brand-strong-color: #{$dark-theme-light-gray};
+    --heading-color: #{$dark-theme-teal};
+    --heading-h3-color: #{$dark-theme-light-gray};
+
+    --link-color: #{$dark-theme-green};
+    --link-hover: #{lighten( $dark-theme-green, 10% )};
+    --link-more-color: #{$dark-theme-green};
+    --link-more-hover: #{lighten( $dark-theme-green, 10% )};
+    --nav-hover-border: #{darken( $dark-theme-green, $orange-link-darken )};
+
+    --back-to-top-bg: #{$blue};
+    --back-to-top-hover: #{$blue-light};
+    --back-to-top-text: #{$offwhite};
+
+    --footer-text: #{$dark-theme-light-gray};
+    --footer-credits-text: #{darken( $dark-theme-body-text, 10% )};
+    --footer-credits-hover: #{lighten( $dark-theme-green, 10% )};
+    --footer-svg-invert: 1;
+
+    --code-bg: #{$black};
+
+    --isso-input-bg: #{lighten( $dark-theme-background, 7.5% )};
+    --isso-input-border: rgba( 0, 0, 0, 0.2 );
+    --isso-input-shadow: 0 1px 2px rgba( 0, 0, 0, 0.1 );
+    --isso-input-focus-border: #{$dark-theme-green};
+    --isso-meta-color: #{darken( $dark-theme-body-text, 10% )};
+    --isso-meta-hover: #{$dark-theme-light-gray};
+    --isso-author-color: #{darken( $dark-theme-body-text, 10% )};
+    --isso-btn-bg: #{darken( $dark-theme-background, 4% )};
+    --isso-btn-hover: #{darken( $dark-theme-background, 8% )};
+    --isso-btn-active: #{darken( $dark-theme-background, 12% )};
+    --isso-btn-border: #CCC;
+    --isso-btn-text: #{$dark-theme-light-gray};
+    --isso-preview-bg: repeating-linear-gradient( -45deg, #252629, #252629 10px, #1E1F21 10px, #1E1F21 20px );
+    --isso-preview-bg-color: #252629;
+    color-scheme: dark;
+}
+
+:root {
+    @include theme-light;
+    color-scheme: light dark;
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+
+    :root:not([data-theme="light"]) {
+        @include theme-dark;
+    }
+}
+
+:root[data-theme="dark"] {
+    @include theme-dark;
+}

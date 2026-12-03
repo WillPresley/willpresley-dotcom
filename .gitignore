@@ -47,6 +47,14 @@ temp/
 *.scssc
 node_modules/
 
+# Jekyll / Bundler build artifacts
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+.bundle/
+vendor/
+
 # Project files
 *.sublime-project
 *.sublime-workspace

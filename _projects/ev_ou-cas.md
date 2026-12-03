@@ -1,6 +1,7 @@
 ---
 layout:       project
 published:    true
+permalink:    /projects/ev_ou-cas/
 date:         20150308
 short:        "A responsive, CommonSpot-powered site for Ohio University's largest college."
 title:        "Ohio University - College of Arts & Sciences"

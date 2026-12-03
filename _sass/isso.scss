@@ -39,11 +39,14 @@
     .isso-textarea,
     .isso-input-wrapper input,
     .isso-auth-section input {
-        border: 1px solid $light-grey;
+        background-color: var( --isso-input-bg, #{$white} );
+        border: 1px solid var( --isso-input-border, #{$light-grey} );
+        box-shadow: var( --isso-input-shadow, none );
+        color: var( --text-primary, #{$body-text-color} );
         outline: none;
 
         &:focus {
-            border-color: $orange;
+            border-color: var( --isso-input-focus-border, #{$orange} );
         }
     }
 
@@ -82,15 +85,15 @@
     .isso-permalink,
     .isso-note,
     .isso-parent {
-        color: $grey;
+        color: var( --isso-meta-color, #{$grey} );
 
         &:hover {
-            color: $mid-grey;
+            color: var( --isso-meta-hover, #{$mid-grey} );
         }
     }
 
     .isso-author {
-        color: $mid-grey;
+        color: var( --isso-author-color, #{$mid-grey} );
     }
 
     .isso-textarea,
@@ -98,11 +101,18 @@
         border-radius: 0;
     }
 
+    .isso-preview {
+        background: var( --isso-preview-bg );
+        background-color: var( --isso-preview-bg-color, #F8F8F8 );
+        border: 1px solid var( --isso-input-border, #{$light-grey} );
+        color: var( --text-primary, #{$body-text-color} );
+    }
+
     .isso-comment-footer {
-        color: $grey;
+        color: var( --isso-meta-color, #{$grey} );
 
         .isso-votes {
-            color: $grey;
+            color: var( --isso-meta-color, #{$grey} );
         }
     }
 
@@ -147,9 +157,20 @@
         margin: 0 0 0 10px;
 
         > input {
-            border-color: transparent;
+            background-color: var( --isso-btn-bg, #DDD );
+            border: 1px solid var( --isso-btn-border, transparent );
             border-radius: 0;
+            box-shadow: var( --isso-input-shadow, none );
+            color: var( --isso-btn-text, #{$body-text-color} );
             transition: background-color $main-animation-timing $main-animation-function, color $main-animation-timing $main-animation-function;
+
+            &:hover {
+                background-color: var( --isso-btn-hover, #CCC );
+            }
+
+            &:active {
+                background-color: var( --isso-btn-active, #BBB );
+            }
 
             &:focus {
                 border-color: transparent;
@@ -163,57 +184,6 @@
         input {
             height: 36px;
         }
-    }
-}
-
-/* ========================================================================== */
-/* DARK MODE                                                                   */
-/* ========================================================================== */
-
-$isso-input-bg-color: lighten( $dark-theme-background, 7.5% );
-
-body#dark {
-
-    .isso-textarea,
-    .isso-preview {
-        background-color: $isso-input-bg-color;
-        border: 1px solid rgba( 0, 0, 0, 0.2 );
-        box-shadow: 0 1px 2px rgba( 0, 0, 0, 0.1 );
-    }
-
-    .isso-input-wrapper {
-
-        input {
-            background-color: $isso-input-bg-color;
-            border: 1px solid rgba( 0, 0, 0, 0.2 );
-            box-shadow: 0 1px 2px rgba( 0, 0, 0, 0.1 );
-        }
-    }
-
-    .isso-post-action {
-
-        > input {
-            background-color: darken( $dark-theme-background, 4% );
-            border: 1px solid #CCC;
-            box-shadow: 0 1px 2px rgba( 0, 0, 0, 0.1 );
-
-            &:hover {
-                background-color: darken( $dark-theme-background, 8% );
-            }
-
-            &:active {
-                background-color: darken( $dark-theme-background, 12% );
-            }
-        }
-    }
-
-    .isso-preview {
-        background: repeating-linear-gradient( -45deg,
-        #F8F8F8,
-        #F8F8F8 10px,
-        #FFF 10px,
-        #FFF 20px );
-        background-color: #F8F8F8;
     }
 }
 

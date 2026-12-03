@@ -1,6 +1,6 @@
 <head>
     <!-- Theme Switch DeciderCode -->
-    <script>const mql=window.matchMedia("(prefers-color-scheme: dark)");function toggleT(){var value=this.id;"s"==value?localStorage.removeItem("t"):localStorage.setItem("t",value),theme(mql)}function theme(query){const userOption=localStorage.getItem("t");document.body.id=null===userOption?query.matches?"dark":"light":"d"===userOption?"dark":"light"}mql.addListener(theme),theme(mql);</script>
+    <script>(function(){var t=localStorage.getItem("t");if(t==="d")document.documentElement.dataset.theme="dark";else if(t==="l")document.documentElement.dataset.theme="light";})();</script>
 
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 
@@ -10,7 +10,7 @@
     <link rel="preload" href="/fonts/istokweb-regular-webfont.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/istokweb-bold-webfont.woff2" as="font" type="font/woff2" crossorigin>
 
-    <title>{{ page.title }} &ndash; WillPresley.com</title>
+    <title>{% if page.type == 'tag' %}Tag: {% endif %}{{ page.title }} &ndash; WillPresley.com</title>
 
     <meta name="author" content="Will Presley" />
     {% if page.meta-description %}<meta name="description" content="{{ page.meta-description }}">{% else %}<meta name="description" content="{{ site.meta-description }}">{% endif %}
@@ -23,11 +23,12 @@
     <link rel="manifest" href="/site.webmanifest">
     <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#2c3e50">
     <meta name="msapplication-TileColor" content="#ffc40d">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#F9F9F9" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1E1F21" media="(prefers-color-scheme: dark)">
 
     <!-- Main (concatenated) CSS -->
-    <link rel="stylesheet" crossorigin="anonymous" integrity="sha512-{{ '/home/will/jekyll/css/screen.min.css' | sha512 }}" href="{{site.url}}/css/screen.min.css?v={{ site.time | date:'%s' }}" type="text/css" media="screen, projection" />
-    {% if page.comments %}<link rel="stylesheet" crossorigin="anonymous" integrity="sha512-{{ '/home/will/jekyll/css/isso.min.css' | sha512 }}" href="{{site.url}}/css/isso.min.css?v={{ site.time | date:'%s' }}" type="text/css" media="screen, projection" />{% endif %}
+    <link rel="stylesheet" crossorigin="anonymous" integrity="sha512-{{ 'css/screen.min.css' | sha512 }}" href="{{site.url}}/css/screen.min.css?v={{ site.time | date:'%s' }}" type="text/css" media="screen, projection" />
+    {% if page.comments %}<link rel="stylesheet" crossorigin="anonymous" integrity="sha512-{{ 'css/isso.min.css' | sha512 }}" href="{{site.url}}/css/isso.min.css?v={{ site.time | date:'%s' }}" type="text/css" media="screen, projection" />{% endif %}
 
     <!-- RSS Feed Information -->
     <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ "/feed.xml" | absolute_url }}">

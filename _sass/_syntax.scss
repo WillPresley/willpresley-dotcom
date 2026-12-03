@@ -67,7 +67,7 @@ $gutter-size: 36px;
 .highlight .hll { background-color: #49483E; }
 
 .highlight code {
-    background: #272822;
+    background: var( --code-bg, #272822 );
     color: #F8F8F2;
 }
 

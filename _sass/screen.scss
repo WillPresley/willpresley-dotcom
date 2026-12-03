@@ -8,6 +8,7 @@
 
 // Imports
 @import "variables";
+@import "themes";
 @import "normalize";
 @import "media-queries";
 @import "mixins";
@@ -37,9 +38,9 @@ html {
 
 /* Common */
 body {
-    background-color: $offwhite;
+    background-color: var( --bg-page );
     // background-color: $white;
-    color: $body-text-color;
+    color: var( --text-primary );
     // font: 400 16px/1.6 'Lora', Georgia, serif;
     font-family: $lora;
     font-feature-settings: "liga" 1;
@@ -74,18 +75,24 @@ p {
 }
 
 a {
-    color: $orange;
+    color: var( --link-color );
     transition: color $main-animation-timing $main-animation-function;
     word-break: break-word;  //non-standard css for webkit
     word-wrap: break-word;
+
+    &:hover,
+    &:active,
+    &:focus {
+        color: var( --link-hover );
+    }
 
     // &:visited {
     //     color: $orange;
     // }
 
     &.back-to-top {
-        background-color: $blue;
-        color: $offwhite;
+        background-color: var( --back-to-top-bg );
+        color: var( --back-to-top-text );
         // color: $blue;
         display: block;
         font-size: 12px;
@@ -102,7 +109,8 @@ a {
         &:hover,
         &:active,
         &:focus {
-            background-color: $blue-light;
+            background-color: var( --back-to-top-hover );
+            color: var( --back-to-top-text );
             top: -2px;
         }
     }
@@ -124,7 +132,7 @@ img {
 
     a {
         @include font-smoothing(on);
-        color: $blue;
+        color: var( --brand-color );
         display: inline-block;
         font-family: $istok;
         font-size: 52px;
@@ -134,7 +142,7 @@ img {
         transition: color $main-animation-timing $main-animation-function;
 
         strong {
-            color: $orange;
+            color: var( --brand-strong-color );
             display: inline-block;
         }
     }
@@ -157,13 +165,13 @@ img {
         text-decoration: none;
 
         &.active {
-            border-bottom: 1px solid $light-grey;
+            border-bottom: 1px solid var( --border-color );
         }
     }
 
     .menu-separator {
         // color: $light-grey;
-        color: $mid-grey;
+        color: var( --text-meta );
         font-size: 20px;
         font-size: 1rem;
         position: relative;
@@ -187,7 +195,7 @@ img {
     h4,
     h5,
     h6 {
-        color: $blue;
+        color: var( --heading-color );
         line-height: 1.1;
         transition: color $main-animation-timing $main-animation-function;
     }
@@ -201,7 +209,7 @@ img {
     }
 
     h3 {
-        color: $orange;
+        color: var( --heading-h3-color );
         font-size: 130%;
     }
 
@@ -226,7 +234,7 @@ img {
         padding-bottom: 0.5em;
 
         &.bordered {
-            border-bottom: 1px solid $light-grey;
+            border-bottom: 1px solid var( --border-color );
             margin-bottom: 1.5em;
         }
     }
@@ -251,7 +259,7 @@ img {
     }
 
     .meta {
-        color: $mid-grey;
+        color: var( --text-meta );
         transition: color $main-animation-timing $main-animation-function;
     }
 
@@ -300,7 +308,7 @@ img {
 /* Homepage */
 .home-more-link,
 .archive-more-link {
-    color: tint( $orange, 20% );
+    color: var( --link-more-color );
     // vertical-align: middle;
     display: inline-block;
     // font: 400 18px/1.2 'Istok-Web', Verdana, Helvetica, sans-serif;
@@ -351,7 +359,7 @@ ul.posts {
         }
 
         .post-meta {
-            color: $mid-grey;
+            color: var( --text-meta );
             display: inline-block;
             font-size: 20px;
             font-size: 1.25rem;
@@ -427,7 +435,7 @@ ul.posts {
         // background-color: $code-grey;
         // padding: 0 0.4em;
         background-color: #272822;
-        border: 1px solid $light-grey;
+        border: 1px solid var( --border-color );
         color: #F8F8F2;
         display: inline-block;
         font-size: 16px;
@@ -495,7 +503,7 @@ ul.posts {
         width: 31%;
 
         img {
-            border: 1px solid $light-grey;
+            border: 1px solid var( --border-color );
         }
     }
 
@@ -511,7 +519,7 @@ ul.posts {
     img {
 
         &.bordered {
-            border: 1px solid $light-grey;
+            border: 1px solid var( --border-color );
         }
     }
 }
@@ -519,13 +527,13 @@ ul.posts {
 .project-specific-info {
 
     h2 {
-        color: $orange;
+        color: var( --heading-h3-color );
     }
 }
 
 /* Site Footer */
 .site footer {
-    color: $body-text-color;
+    color: var( --footer-text );
     font-size: 95%;
     font-size: 1.07rem;
     margin-top: 1.5em;
@@ -535,12 +543,12 @@ ul.posts {
     width: 100%;
 
     a {
-        color: $orange;
+        color: var( --link-color );
     }
 
     h4 {
         // text-transform: lowercase;
-        border-bottom: 1px solid $light-grey;
+        border-bottom: 1px solid var( --border-color );
         display: inline-block;
         font-size: 140%;
         font-size: 1.5rem;
@@ -584,7 +592,7 @@ ul.posts {
 
     .credits {
         // font-size: 105%;
-        color: $mid-grey;
+        color: var( --footer-credits-text );
         text-align: center;
 
         p {
@@ -611,6 +619,7 @@ ul.posts {
                     // outline: 1px solid transparent;
                     // vertical-align: bottom;
                     // margin: -3px -3px 0 -3px;
+                    filter: invert( var( --footer-svg-invert ) );
                     margin: -8px -3px 0;
                     vertical-align: middle;
                     // margin: -3px;
@@ -680,7 +689,7 @@ figure {
     a {
 
         &:hover {
-            color: darken( $orange, $orange-link-darken );
+            color: var( --link-hover );
         }
 
         // &:visited {
@@ -699,7 +708,7 @@ figure {
             transition: opacity $main-animation-timing $main-animation-function, color $main-animation-timing $main-animation-function;
 
             &:hover {
-                color: $blue;
+                color: var( --brand-color );
                 opacity: 0.75;
             }
         }
@@ -711,7 +720,7 @@ figure {
             transition: border-bottom $main-animation-timing;
 
             &:hover {
-                border-bottom: 1px solid darken( $orange, $orange-link-darken );
+                border-bottom: 1px solid var( --nav-hover-border );
             }
         }
     }
@@ -772,7 +781,7 @@ figure {
     .archive-more-link {
 
         &:hover {
-            color: $orange;
+            color: var( --link-more-hover );
             text-decoration: underline;
         }
     }
@@ -800,7 +809,7 @@ figure {
         a {
 
             &:hover {
-                color: darken( $orange, $orange-link-darken );
+                color: var( --link-hover );
                 text-decoration: none;
             }
         }
@@ -814,7 +823,7 @@ figure {
             }
 
             &:hover {
-                color: darken( $mid-grey, 12% );
+                color: var( --footer-credits-hover );
                 text-decoration: underline;
 
                 img,
@@ -964,268 +973,4 @@ figure {
     .site .footer .credits a svg {
         margin-top: -3px;
     }
-}
-
-body#dark {
-    background-color: $dark-theme-background;
-    color: $dark-theme-body-text;
-
-    @include min-screen(768px) {
-
-        .horiz-nav {
-
-            a {
-
-                &:hover {
-                    border-bottom: 1px solid darken( $dark-theme-green, $orange-link-darken );
-                }
-            }
-        }
-    }
-
-    a {
-        color: $dark-theme-green;
-
-        &:hover,
-        &:active,
-        &:focus {
-            color: lighten( $dark-theme-green, 10% );
-        }
-    }
-
-    .title {
-
-        a {
-            color: $dark-theme-teal;
-
-            strong {
-                color: $dark-theme-light-gray;
-            }
-        }
-    }
-
-    .site {
-
-        h1,
-        h2,
-        h3,
-        h4,
-        h5,
-        h6 {
-            color: $dark-theme-teal;
-        }
-
-        h3 {
-            color: $dark-theme-light-gray;
-        }
-
-        footer {
-            color: $dark-theme-light-gray;
-
-            .credits {
-                color: darken( $dark-theme-body-text, 10% );
-
-                svg {
-                    filter: invert( 1 );
-                }
-            }
-        }
-
-        .meta {
-            color: darken( $dark-theme-body-text, 10% );
-        }
-    }
-
-    ul.posts {
-
-        li {
-
-            .post-meta {
-                color: darken( $dark-theme-body-text, 10% );
-            }
-        }
-    }
-
-    .highlight code { background: $black; }
-}
-
-@media (prefers-color-scheme: dark) {
-
-    body {
-        background-color: $dark-theme-background;
-        color: $dark-theme-body-text;
-
-        @include min-screen(768px) {
-
-            .horiz-nav {
-
-                a {
-
-                    &:hover {
-                        border-bottom: 1px solid darken( $dark-theme-green, $orange-link-darken );
-                    }
-                }
-            }
-        }
-
-        a {
-            color: $dark-theme-green;
-
-            &:hover,
-            &:active,
-            &:focus {
-                color: lighten( $dark-theme-green, 10% );
-            }
-        }
-
-        .title {
-
-            a {
-                color: $dark-theme-teal;
-
-                strong {
-                    color: $dark-theme-light-gray;
-                }
-            }
-        }
-
-        .site {
-
-            h1,
-            h2,
-            h3,
-            h4,
-            h5,
-            h6 {
-                color: $dark-theme-teal;
-            }
-
-            h3 {
-                color: $dark-theme-light-gray;
-            }
-
-            footer {
-                color: $dark-theme-light-gray;
-
-                .credits {
-                    color: darken( $dark-theme-body-text, 10% );
-
-                    svg {
-                        filter: invert( 1 );
-                    }
-                }
-            }
-
-            .meta {
-                color: darken( $dark-theme-body-text, 10% );
-            }
-        }
-
-        ul.posts {
-
-            li {
-
-                .post-meta {
-                    color: darken( $dark-theme-body-text, 10% );
-                }
-            }
-        }
-
-        .highlight code { background: $black; }
-    }
-}
-
-body#light {
-    background-color: $offwhite;
-    color: $body-text-color;
-
-    @include min-screen(768px) {
-
-        .horiz-nav {
-
-            a {
-
-                &:hover {
-                    border-bottom: 1px solid darken( $orange, $orange-link-darken );
-                }
-            }
-        }
-    }
-
-    a {
-        color: $orange;
-
-        &:hover,
-        &:active,
-        &:focus {
-            color: darken( $orange, $orange-link-darken );
-        }
-
-        &.back-to-top {
-            background-color: $blue;
-            // color: $blue;
-            color: $offwhite;
-
-            &:hover,
-            &:active,
-            &:focus {
-                background-color: $blue-light;
-            }
-        }
-    }
-
-    .title {
-
-        a {
-            color: $blue;
-
-            strong {
-                color: $orange;
-            }
-        }
-    }
-
-    .site {
-
-        h1,
-        h2,
-        h3,
-        h4,
-        h5,
-        h6 {
-            color: $blue;
-        }
-
-        h3 {
-            color: $orange;
-        }
-
-        footer {
-            color: $mid-grey;
-
-            .credits {
-                color: $mid-grey;
-
-                svg {
-                    filter: invert( 0 );
-                }
-            }
-        }
-
-        .meta {
-            color: $mid-grey;
-        }
-    }
-
-    ul.posts {
-
-        li {
-
-            .post-meta {
-                color: $mid-grey;
-            }
-        }
-    }
-
-    .highlight code { background: #272822; }
 }
