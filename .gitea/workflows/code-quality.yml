@@ -2,7 +2,7 @@ name: Code Quality
 
 on:
     push:
-        branches: ["main", "master"]
+        branches-ignore: ["main"]
     pull_request:
         branches: ["main", "master"]
     workflow_dispatch:
@@ -16,7 +16,7 @@ permissions:
 
 jobs:
     lint:
-        name: Lint SCSS, JS, JSON & Ruby
+        name: Lint SCSS, JS & JSON
         runs-on: ubuntu-latest
 
         steps:
@@ -54,18 +54,8 @@ jobs:
                     node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))"
                   done
 
-            - name: Check Ruby Plugin Syntax
-              run: |
-                  if command -v ruby >/dev/null 2>&1; then
-                    for f in _plugins/*.rb; do
-                      ruby -c "$f"
-                    done
-                  else
-                    echo "Ruby not present on this runner; plugin syntax will be verified in the build job"
-                  fi
-
-    build:
-        name: Jekyll Build Check
+    build-and-test:
+        name: Jekyll Build & Test Suite
         runs-on: ubuntu-latest
 
         steps:
@@ -90,7 +80,7 @@ jobs:
                   restore-keys: |
                       ${{ runner.os }}-gems-
 
-            - name: Install Jekyll & Plugin Gems
+            - name: Install Jekyll & Test Gems
               run: |
                   bundle config set --local path vendor/bundle
                   bundle check || bundle install --jobs 4
@@ -101,7 +91,25 @@ jobs:
                     ruby -c "$f"
                   done
 
-            - name: Build Site
+            - name: Validate Front Matter
+              run: bundle exec ruby test/lint_frontmatter.rb
+
+            - name: Check Compiled CSS Freshness
+              run: bundle exec ruby test/check_assets.rb
+
+            - name: Build Production Site
+              env:
+                  JEKYLL_ENV: production
               run: |
                   TEMP_DIR="${RUNNER_TEMP:-/tmp}"
                   bundle exec jekyll build --destination "$TEMP_DIR/_site" --trace
+
+            - name: Run Site Contract Tests
+              run: |
+                  TEMP_DIR="${RUNNER_TEMP:-/tmp}"
+                  SITE_DIR="$TEMP_DIR/_site" bundle exec ruby test/site_test.rb
+
+            - name: Run HTMLProofer (Internal Links & HTML)
+              run: |
+                  TEMP_DIR="${RUNNER_TEMP:-/tmp}"
+                  SITE_DIR="$TEMP_DIR/_site" bundle exec ruby test/run_htmlproofer.rb

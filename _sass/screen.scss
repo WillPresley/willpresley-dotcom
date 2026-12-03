@@ -542,7 +542,7 @@ ul.posts {
     // border-top: 1px solid $light-grey;
     width: 100%;
 
-    a {
+    a:not(.back-to-top) {
         color: var( --link-color );
     }
 
@@ -806,7 +806,7 @@ figure {
 
     .site footer {
 
-        a {
+        a:not(.back-to-top) {
 
             &:hover {
                 color: var( --link-hover );

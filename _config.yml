@@ -17,7 +17,7 @@ name: "WillPresley.com"
 # Build Settings
 # destination: <HIDDEN IN BUILD SCRIPT>
 encoding: UTF-8
-exclude: [config.rb, README.md, node_modules, Gemfile, Gemfile.lock, "*.code-workspace", "*.sublime-*"]
+exclude: [config.rb, README.md, node_modules, Gemfile, Gemfile.lock, test, "*.code-workspace", "*.sublime-*"]
 keep_files: [google1482399d71dc90a7.html]
 timezone: America/New_York
 

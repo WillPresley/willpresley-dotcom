@@ -84,7 +84,25 @@ jobs:
                     ruby -c "$f"
                   done
 
+            - name: Validate Front Matter
+              run: bundle exec ruby test/lint_frontmatter.rb
+
+            - name: Check Compiled CSS Freshness
+              run: bundle exec ruby test/check_assets.rb
+
             - name: Build Site
+              env:
+                  JEKYLL_ENV: production
               run: |
                   TEMP_DIR="${RUNNER_TEMP:-/tmp}"
                   bundle exec jekyll build --destination "$TEMP_DIR/_site" --trace
+
+            - name: Run Site Contract Tests
+              run: |
+                  TEMP_DIR="${RUNNER_TEMP:-/tmp}"
+                  SITE_DIR="$TEMP_DIR/_site" bundle exec ruby test/site_test.rb
+
+            - name: Run HTMLProofer (Internal Links & HTML)
+              run: |
+                  TEMP_DIR="${RUNNER_TEMP:-/tmp}"
+                  SITE_DIR="$TEMP_DIR/_site" bundle exec ruby test/run_htmlproofer.rb

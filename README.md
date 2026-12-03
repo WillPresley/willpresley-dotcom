@@ -61,13 +61,23 @@ bundle exec jekyll serve --livereload
 
 Then open `http://127.0.0.1:4000`.
 
-### 4) Production build (local check)
+### 4) Production build & test suite (local check)
 
 ```bash
 JEKYLL_ENV=production bundle exec jekyll build
+bundle exec ruby test/lint_frontmatter.rb
+bundle exec ruby test/check_assets.rb
+bundle exec ruby test/site_test.rb
+bundle exec ruby test/run_htmlproofer.rb
 ```
 
 Generated output goes to `_site/` unless overridden.
+
+## CI/CD Workflows
+
+- `.gitea/workflows/deploy.yml`: Runs on pushes to `main` and manual `workflow_dispatch` (`staging` or `production`). Strictly gated: `lint` (Stylelint, JS, JSON) → `build-and-deploy` (Ruby syntax, front-matter, CSS freshness, Jekyll build, `test/site_test.rb`, `html-proofer`) → `rsync` to VPS.
+- `.gitea/workflows/code-quality.yml`: Runs `lint` and `build-and-test` on pull requests and non-`main` branches without deploying.
+- `.gitea/workflows/scheduled-audit.yml`: Weekly Sunday audit checking external links (`html-proofer --external`) and outdated direct gems (`bundle outdated --only-explicit`).
 
 ## Content Workflow
 

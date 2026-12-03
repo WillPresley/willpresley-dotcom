@@ -1,18 +1,18 @@
 name: Build and Deploy Site
 
 on:
+    push:
+        branches: ["main"]
     workflow_dispatch:
         inputs:
             target:
-                description: "Deployment target (use staging for testing before enabling production)"
+                description: "Deployment target (production or staging)"
                 required: true
                 default: "staging"
                 type: choice
                 options:
                     - staging
                     - production
-    push:
-        branches: ["main"]
 
 concurrency:
     group: deploy-${{ github.ref }}
@@ -22,8 +22,44 @@ permissions:
     contents: read
 
 jobs:
+    lint:
+        name: Lint SCSS, JS & JSON
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout Repository
+              uses: actions/checkout@v7
+
+            - name: Setup Node.js LTS
+              uses: actions/setup-node@v7
+              with:
+                  node-version: "lts/*"
+
+            - name: Install Stylelint
+              run: npm install --no-save stylelint@14 stylelint-config-sass-guidelines@9 stylelint-scss@4 stylelint-order@5 postcss-scss@4
+
+            - name: Lint SCSS
+              run: npx stylelint "_sass/**/*.scss" --custom-syntax postcss-scss
+
+            - name: Check JS Syntax
+              run: |
+                  for f in js/theme-switch.js js/wp-dotcom-isso-scripts.js js/wp-dotcom-scripts.js; do
+                    echo "Checking $f"
+                    node --check "$f"
+                  done
+
+            - name: Validate JSON Files
+              run: |
+                  for f in feed.json site.webmanifest; do
+                    echo "Validating $f"
+                    [ -f "$f" ] || continue
+                    if grep -q '{%\|{{' "$f"; then echo "Skipping Liquid template $f"; continue; fi
+                    node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))"
+                  done
+
     build-and-deploy:
-        name: Build & Deploy to VPS
+        name: Test, Build & Deploy to VPS
+        needs: lint
         runs-on: ubuntu-latest
 
         steps:
@@ -48,10 +84,22 @@ jobs:
                   restore-keys: |
                       ${{ runner.os }}-gems-
 
-            - name: Install Jekyll & Plugin Gems
+            - name: Install Jekyll & Test Gems
               run: |
                   bundle config set --local path vendor/bundle
                   bundle check || bundle install --jobs 4
+
+            - name: Check Ruby Plugin Syntax
+              run: |
+                  for f in _plugins/*.rb; do
+                    ruby -c "$f"
+                  done
+
+            - name: Validate Front Matter
+              run: bundle exec ruby test/lint_frontmatter.rb
+
+            - name: Check Compiled CSS Freshness
+              run: bundle exec ruby test/check_assets.rb
 
             - name: Build Production Site
               env:
@@ -60,18 +108,15 @@ jobs:
                   TEMP_DIR="${RUNNER_TEMP:-/tmp}"
                   bundle exec jekyll build --destination "$TEMP_DIR/_site" --trace
 
-            - name: Smoke Check Build Output
+            - name: Run Site Contract Tests
               run: |
                   TEMP_DIR="${RUNNER_TEMP:-/tmp}"
-                  SITE_DIR="$TEMP_DIR/_site"
-                  test -f "$SITE_DIR/index.html"
-                  test -f "$SITE_DIR/projects/index.html"
-                  test -f "$SITE_DIR/projects/ev_ou-cas/index.html"
-                  test -f "$SITE_DIR/projects/integratedservice/index.html"
-                  test -f "$SITE_DIR/sitemap.xml"
-                  test -f "$SITE_DIR/feed.xml"
-                  test -f "$SITE_DIR/feed.json"
-                  test -d "$SITE_DIR/blog/tag"
+                  SITE_DIR="$TEMP_DIR/_site" bundle exec ruby test/site_test.rb
+
+            - name: Run HTMLProofer (Internal Links & HTML)
+              run: |
+                  TEMP_DIR="${RUNNER_TEMP:-/tmp}"
+                  SITE_DIR="$TEMP_DIR/_site" bundle exec ruby test/run_htmlproofer.rb
 
             - name: Configure Deploy SSH Key
               env:

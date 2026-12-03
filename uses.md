@@ -14,7 +14,7 @@ date: 2020-10-01
 After seeing [a post by Jan-Lukas Else](https://jlelse.blog/micro/2020/01/things-i-use/) about them, I decided to join the [growing number](https://uses.tech) of folks who are sharing lists of _what they use_. Use the links below to jump to a specific section.
 
 {:.text-center}
-**[Hardware](#hardware) \| [Software](#software) \| [Websites](#websites)**
+**[Hardware](#hardware) \| [Software](#software)**
 
 ### Hardware
 
@@ -65,7 +65,7 @@ After seeing [a post by Jan-Lukas Else](https://jlelse.blog/micro/2020/01/things
 
 #### Laptop 2
 
-* Brand: [Lenovo ThinkPad T410](https://support.lenovo.com/us/en/solutions/pd006109) - [NotebookReview](notebookreview.com/notebookreview/lenovo-thinkpad-t410-review/)
+* Brand: [Lenovo ThinkPad T410](https://support.lenovo.com/us/en/solutions/pd006109) - [NotebookReview](https://www.notebookreview.com/notebookreview/lenovo-thinkpad-t410-review/)
 * CPU: Intel Core i7 620
 * RAM: 8gb
 * Storage: 128gb SSD
