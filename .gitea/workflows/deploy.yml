@@ -111,7 +111,7 @@ jobs:
                     exit 1
                   fi
 
-                  rsync -rlptvz --delete --delay-updates \
+                  rsync -rltvz --chmod=D755,F644 --delete --delay-updates \
                     --exclude "google1482399d71dc90a7.html" \
                     -e "ssh -p $VPS_PORT -i $HOME/.ssh/id_deploy -o StrictHostKeyChecking=yes" \
                     "$SITE_DIR/" "${VPS_USER}@${VPS_HOST}:${DEST_DIR%/}/"
