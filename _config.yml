@@ -7,9 +7,9 @@ location: "Athens, Ohio"
 baseurl: ""
 url: "https://willpresley.com"
 author:
-  name: "Will Presley"
-  url: "https://willpresley.com"
-  avatar: "https://gravatar.com/avatar/038f89bfe8b9a129453531a4235f8eea?size=512"
+    name: "Will Presley"
+    url: "https://willpresley.com"
+    avatar: "https://gravatar.com/avatar/038f89bfe8b9a129453531a4235f8eea?size=512"
 
 # RSS Feed Settings
 name: "WillPresley.com"
@@ -17,7 +17,17 @@ name: "WillPresley.com"
 # Build Settings
 # destination: <HIDDEN IN BUILD SCRIPT>
 encoding: UTF-8
-exclude: [config.rb, README.md, node_modules, Gemfile, Gemfile.lock, test, "*.code-workspace", "*.sublime-*"]
+exclude:
+    [
+        config.rb,
+        README.md,
+        node_modules,
+        Gemfile,
+        Gemfile.lock,
+        test,
+        "*.code-workspace",
+        "*.sublime-*",
+    ]
 keep_files: [google1482399d71dc90a7.html]
 timezone: America/New_York
 
@@ -25,38 +35,38 @@ timezone: America/New_York
 highlighter: rouge
 markdown: kramdown
 kramdown:
-  input: GFM
+    input: GFM
 
-  syntax_highlighter_opts:
-    # Rouge Options › https://github.com/jneen/rouge#full-options
-    css_class: 'highlight'
-    #line_numbers: true # bad idea, spans don't need linenos and would inherit this option
-    span:
-      line_numbers: false
-    block:
-      line_numbers: true
-      start_line: 1
+    syntax_highlighter_opts:
+        # Rouge Options: https://github.com/jneen/rouge#full-options
+        css_class: "highlight"
+        #line_numbers: true # bad idea, spans don't need linenos and would inherit this option
+        span:
+            line_numbers: false
+        block:
+            line_numbers: true
+            start_line: 1
 permalink: /blog/:title/
 lsi: true
 
 collections:
-  projects:
-    output: true
-    permalink: /projects/:name/
+    projects:
+        output: true
+        permalink: /projects/:name/
 
 plugins:
-  - jekyll-target-blank
-  - jekyll-inline-svg
-  - jekyll-sitemap
-  - jekyll-archives
+    - jekyll-target-blank
+    - jekyll-inline-svg
+    - jekyll-sitemap
+    - jekyll-archives
 
 # Archive Settings
 jekyll-archives:
-  enabled:
-    - tags
-  layout: blog_by_tag
-  permalinks:
-    tag: "/blog/tag/:name/"
+    enabled:
+        - tags
+    layout: blog_by_tag
+    permalinks:
+        tag: "/blog/tag/:name/"
 
 svg:
-  optimize: true
+    optimize: true
