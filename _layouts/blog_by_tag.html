@@ -3,7 +3,7 @@ layout: default
 title: "Tag Archive"
 ---
 <main class="main-content tag-archive page"{% if page.posts %} id="{{ page.title }}"{% endif %}>
-    <a name="top"></a><h1>Posts with Tag: <em>{{ page.title }}</em></h1>
+    <h1>Posts with Tag: <em>{{ page.title }}</em></h1>
     <div>
         {% if page.posts %}
             {% for post in page.posts %}

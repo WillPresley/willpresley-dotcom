@@ -586,8 +586,20 @@ ul.posts {
     // }
 
     .theme-switch-link {
+        background: none;
+        border: 0;
+        color: var( --link-color );
         cursor: pointer;
+        font: inherit;
+        padding: 0;
         text-decoration: underline;
+        transition: color $main-animation-timing $main-animation-function;
+
+        &:hover,
+        &:active,
+        &:focus {
+            color: var( --link-hover );
+        }
     }
 
     .credits {

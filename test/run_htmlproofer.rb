@@ -9,7 +9,6 @@ check_external = ARGV.include?("--external")
 options = {
   assume_extension: true,
   allow_hash_href: true,
-  allow_missing_href: true,
   disable_external: !check_external,
   ignore_files: [
     %r{static/music/}

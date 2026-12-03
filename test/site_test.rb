@@ -142,8 +142,11 @@ class SiteOutputTest < Minitest::Test
     refute_includes head_scripts, "document.body.id"
 
     %w[s d l].each do |id|
-      refute_nil home_doc.at_css("footer a##{id}"), "Missing footer theme switcher link ##{id}"
+      refute_nil home_doc.at_css("footer button##{id}[type='button']"), "Missing footer theme switcher button ##{id}"
     end
+
+    refute_nil home_doc.at_css(".site#top"), "Missing #top anchor target on .site wrapper"
+    assert_nil home_doc.at_css('a[name="top"]'), "Deprecated <a name=\"top\"> anchor should be removed"
 
     post_doc = Nokogiri::HTML(File.read(site_path("blog/taking-back-the-scroll-wheel/index.html"), encoding: "UTF-8"))
     isso_link = post_doc.at_css('link[rel="stylesheet"][href*="isso.min.css"]')
@@ -170,6 +173,10 @@ class SiteOutputTest < Minitest::Test
       desc_el = doc.at_css('head meta[name="description"]')
       refute_nil desc_el, "Missing meta[name=description] in #{rel}"
       refute_empty desc_el["content"].to_s.strip, "Empty meta[name=description] in #{rel}"
+
+      built_el = doc.at_css('head meta[name="build-timestamp"]')
+      refute_nil built_el, "Missing meta[name=build-timestamp] in #{rel}"
+      assert_match(/\ABuilt: \d{4}-\d{2}-\d{2}_\d{2}-\d{2}(?:am|pm)\z/, built_el["content"].to_s)
     end
   end
 end
