@@ -111,7 +111,13 @@ a {
         &:focus {
             background-color: var( --back-to-top-hover );
             color: var( --back-to-top-text );
+            text-decoration: none;
             top: -2px;
+        }
+
+        &:focus-visible {
+            outline: 2px solid var( --link-color );
+            outline-offset: 2px;
         }
     }
 }
@@ -601,6 +607,11 @@ ul.posts {
             color: var( --link-hover );
         }
 
+        &:focus-visible {
+            outline: 2px solid var( --link-color );
+            outline-offset: 2px;
+        }
+
         &[aria-pressed="true"] {
             color: var( --text-primary );
             cursor: default;
@@ -833,7 +844,7 @@ figure {
             }
         }
 
-        .credits a {
+        .credits a:not(.back-to-top) {
 
             img,
             svg {

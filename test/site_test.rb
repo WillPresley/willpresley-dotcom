@@ -151,6 +151,12 @@ class SiteOutputTest < Minitest::Test
     screen_css = File.read(site_path("css/screen.min.css"), encoding: "UTF-8")
     assert_match(/\[aria-pressed=["']?true["']?\]/, screen_css, "Missing active aria-pressed styling for theme switcher")
     assert_match(/@supports\s*\(font-variant-ligatures:\s*common-ligatures\)/, screen_css)
+    assert_includes screen_css, ".credits a:not(.back-to-top)", "Credits hover rule must exclude .back-to-top"
+
+    home_doc.css("a.comments-link").each do |link|
+      refute_empty link.text.strip, "comments-link should have accessible fallback text"
+      refute_empty link["aria-label"].to_s.strip, "comments-link should have aria-label"
+    end
 
     inline_scripts = home_doc.css("script:not([src])").reject { |s| s["type"] == "speculationrules" }.map(&:text).join("\n")
     refute_includes inline_scripts, "dataset.theme", "Theme switching should live in external theme-switch.min.js (CSP safe)"

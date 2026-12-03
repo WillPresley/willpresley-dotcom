@@ -1,4 +1,4 @@
-<nav class="horiz-nav">
+<nav class="horiz-nav" aria-label="Primary">
                 {% assign current = page.url | downcase | split: '/' %}<a href="{{site.url}}/" {% if current[1] == null %}class='active'{% endif %}>Home</a> <span class="menu-separator">/</span>
                 <a href="{{site.url}}/about/" {% if current[1] == 'about' %}class='active'{% endif %}>About</a> <span class="menu-separator">/</span>
                 <a href="{{site.url}}/uses/" {% if current[1] == 'uses' %}class='active'{% endif %}>Uses</a> <span class="menu-separator">/</span>
