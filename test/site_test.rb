@@ -129,6 +129,7 @@ class SiteOutputTest < Minitest::Test
   def test_sri_hashes_and_theme_switcher
     expected_screen_sri = "sha512-#{Digest::SHA512.base64digest(File.binread(site_path('css/screen.min.css')))}"
     expected_isso_sri = "sha512-#{Digest::SHA512.base64digest(File.binread(site_path('css/isso.min.css')))}"
+    expected_theme_js_sri = "sha512-#{Digest::SHA512.base64digest(File.binread(site_path('js/theme-switch.min.js')))}"
 
     home_html = File.read(site_path("index.html"), encoding: "UTF-8")
     home_doc = Nokogiri::HTML(home_html)
@@ -137,9 +138,18 @@ class SiteOutputTest < Minitest::Test
     refute_nil screen_link, "Missing screen.min.css stylesheet link on home page"
     assert_equal expected_screen_sri, screen_link["integrity"], "screen.min.css SRI hash mismatch"
 
-    head_scripts = home_doc.css("head script").map(&:text).join("\n")
-    assert_includes head_scripts, "document.documentElement.dataset.theme"
-    refute_includes head_scripts, "document.body.id"
+    theme_script = home_doc.at_css('head script[src*="/js/theme-switch.min.js"]')
+    refute_nil theme_script, "Missing external theme-switch.min.js script in <head>"
+    assert_equal "false", theme_script["data-cfasync"], "theme-switch.min.js should opt out of Cloudflare Rocket Loader"
+    assert_equal expected_theme_js_sri, theme_script["integrity"], "theme-switch.min.js SRI hash mismatch"
+
+    theme_js_src = File.read(site_path("js/theme-switch.min.js"), encoding: "UTF-8")
+    assert_includes theme_js_src, "document.documentElement.dataset.theme"
+    refute_includes theme_js_src, "document.body.id"
+
+    inline_scripts = home_doc.css("script:not([src])").reject { |s| s["type"] == "speculationrules" }.map(&:text).join("\n")
+    refute_includes inline_scripts, "dataset.theme", "Theme switching should live in external theme-switch.min.js (CSP safe)"
+    refute_includes inline_scripts, "document.body.id"
 
     %w[s d l].each do |id|
       refute_nil home_doc.at_css("footer button##{id}[type='button']"), "Missing footer theme switcher button ##{id}"

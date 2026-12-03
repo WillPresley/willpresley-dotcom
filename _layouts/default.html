@@ -11,9 +11,6 @@
         </div>
     </body>
 
-    <!-- Theme Switch EventListeners -->
-    <script>document.addEventListener("DOMContentLoaded",function(){function setTheme(id){if(id==="s"){localStorage.removeItem("t");delete document.documentElement.dataset.theme;}else{localStorage.setItem("t",id);document.documentElement.dataset.theme=id==="d"?"dark":"light";}}["s","d","l"].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener("click",function(){setTheme(id);},false);});});</script>
-
     <!-- Site Scripts -->
     <script async src="{{site.url}}/js/wp-dotcom-scripts-combined.min.js?v={{ site.time | date:'%s' }}"></script>
 
