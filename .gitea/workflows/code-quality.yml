@@ -72,13 +72,30 @@ jobs:
             - name: Checkout Repository
               uses: actions/checkout@v7
 
-            - name: Setup Ruby & Install Gems
-              uses: ruby/setup-ruby@v1
-              with:
-                  ruby-version: "3.3"
-                  bundler-cache: true
+            - name: Install Ruby & Build Tools
+              run: |
+                  if [ "$(id -u)" -eq 0 ]; then
+                    apt-get update && apt-get install -y --no-install-recommends ruby-full build-essential
+                  else
+                    sudo apt-get update && sudo apt-get install -y --no-install-recommends ruby-full build-essential
+                  fi
+                  ruby -v
+                  bundle -v
 
-            - name: Check Ruby Plugin Syntax (Ruby 3.3)
+            - name: Cache Ruby Gems
+              uses: actions/cache@v4
+              with:
+                  path: vendor/bundle
+                  key: ${{ runner.os }}-gems-${{ hashFiles('Gemfile.lock') }}
+                  restore-keys: |
+                      ${{ runner.os }}-gems-
+
+            - name: Install Jekyll & Plugin Gems
+              run: |
+                  bundle config set --local path vendor/bundle
+                  bundle check || bundle install --jobs 4
+
+            - name: Check Ruby Plugin Syntax
               run: |
                   for f in _plugins/*.rb; do
                     ruby -c "$f"

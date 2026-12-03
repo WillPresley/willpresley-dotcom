@@ -31,11 +31,28 @@ jobs:
             - name: Checkout Repository
               uses: actions/checkout@v7
 
-            - name: Setup Ruby & Cache Gems
-              uses: ruby/setup-ruby@v1
+            - name: Install Ruby, Build Tools, Rsync & OpenSSH
+              run: |
+                  if [ "$(id -u)" -eq 0 ]; then
+                    apt-get update && apt-get install -y --no-install-recommends ruby-full build-essential rsync openssh-client
+                  else
+                    sudo apt-get update && sudo apt-get install -y --no-install-recommends ruby-full build-essential rsync openssh-client
+                  fi
+                  ruby -v
+                  bundle -v
+
+            - name: Cache Ruby Gems
+              uses: actions/cache@v4
               with:
-                  ruby-version: "3.3"
-                  bundler-cache: true
+                  path: vendor/bundle
+                  key: ${{ runner.os }}-gems-${{ hashFiles('Gemfile.lock') }}
+                  restore-keys: |
+                      ${{ runner.os }}-gems-
+
+            - name: Install Jekyll & Plugin Gems
+              run: |
+                  bundle config set --local path vendor/bundle
+                  bundle check || bundle install --jobs 4
 
             - name: Build Production Site
               env:
@@ -56,16 +73,6 @@ jobs:
                   test -f "$SITE_DIR/feed.xml"
                   test -f "$SITE_DIR/feed.json"
                   test -d "$SITE_DIR/blog/tag"
-
-            - name: Ensure Rsync & OpenSSH Client
-              run: |
-                  if ! command -v rsync >/dev/null 2>&1 || ! command -v ssh >/dev/null 2>&1; then
-                    if [ "$(id -u)" -eq 0 ]; then
-                      apt-get update && apt-get install -y --no-install-recommends rsync openssh-client
-                    else
-                      sudo apt-get update && sudo apt-get install -y --no-install-recommends rsync openssh-client
-                    fi
-                  fi
 
             - name: Configure Deploy SSH Key
               env:
