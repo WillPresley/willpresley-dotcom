@@ -22,7 +22,7 @@ options = {
     %r{\Ahttps://comments\.willpresley\.com/},
     %r{\Ahttps://cdn\.usefathom\.com/}
   ],
-  # Do not fail on missing alt tags in older blog posts, though report other HTML/link errors
+  # Enforce alt attributes on images and validate internal links/scripts
   checks: %w[Links Scripts Images],
   enforce_https: false,
   typhoeus: {

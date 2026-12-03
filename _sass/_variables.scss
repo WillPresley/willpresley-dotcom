@@ -6,6 +6,8 @@
  * Description: SCSS variables
  */
 
+@use "sass:color";
+
 // Standard colors (immutable)
 $white: #FFF;
 $black: #000;
@@ -24,8 +26,8 @@ $orange-dark:   #AA2E21;
 
 
 $blue:          #2C3E50;
-$blue-light:    lighten( $blue, 10% );
-$blue-dark:     darken( $blue, 10% );
+$blue-light:    color.adjust( $blue, $lightness: 10% );
+$blue-dark:     color.adjust( $blue, $lightness: -10% );
 
 
 $light-grey:    #D0D0D0;

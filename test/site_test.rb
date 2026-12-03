@@ -145,11 +145,20 @@ class SiteOutputTest < Minitest::Test
 
     theme_js_src = File.read(site_path("js/theme-switch.min.js"), encoding: "UTF-8")
     assert_includes theme_js_src, "document.documentElement.dataset.theme"
+    assert_includes theme_js_src, "aria-pressed"
     refute_includes theme_js_src, "document.body.id"
+
+    screen_css = File.read(site_path("css/screen.min.css"), encoding: "UTF-8")
+    assert_match(/\[aria-pressed=["']?true["']?\]/, screen_css, "Missing active aria-pressed styling for theme switcher")
+    assert_match(/@supports\s*\(font-variant-ligatures:\s*common-ligatures\)/, screen_css)
 
     inline_scripts = home_doc.css("script:not([src])").reject { |s| s["type"] == "speculationrules" }.map(&:text).join("\n")
     refute_includes inline_scripts, "dataset.theme", "Theme switching should live in external theme-switch.min.js (CSP safe)"
     refute_includes inline_scripts, "document.body.id"
+
+    refute_includes home_doc.at_css("html")["class"].to_s, "no-js", "Modernizr no-js class should be removed"
+    assert_nil home_doc.at_css('script[src*="wp-dotcom-scripts-combined"]'), "Modernizr bundle should not be loaded"
+    assert_nil home_doc.at_css('script[src*="modernizr"]'), "Modernizr should not be loaded"
 
     %w[s d l].each do |id|
       refute_nil home_doc.at_css("footer button##{id}[type='button']"), "Missing footer theme switcher button ##{id}"
@@ -187,6 +196,29 @@ class SiteOutputTest < Minitest::Test
       built_el = doc.at_css('head meta[name="build-timestamp"]')
       refute_nil built_el, "Missing meta[name=build-timestamp] in #{rel}"
       assert_match(/\ABuilt: \d{4}-\d{2}-\d{2}_\d{2}-\d{2}(?:am|pm)\z/, built_el["content"].to_s)
+
+      canonical_el = doc.at_css('head link[rel="canonical"]')
+      refute_nil canonical_el, "Missing link[rel=canonical] in #{rel}"
+      assert_match(%r{\Ahttps://willpresley\.com/}, canonical_el["href"].to_s)
+
+      %w[og:title og:description og:type og:url].each do |prop|
+        og_el = doc.at_css("head meta[property=\"#{prop}\"]")
+        refute_nil og_el, "Missing meta[property=#{prop}] in #{rel}"
+        refute_empty og_el["content"].to_s.strip, "Empty meta[property=#{prop}] in #{rel}"
+      end
+    end
+  end
+
+  def test_post_images_optimized
+    london_doc = Nokogiri::HTML(File.read(site_path("blog/our-trip-to-london-2019/index.html"), encoding: "UTF-8"))
+    imgs = london_doc.css("main img")
+    refute_empty imgs, "Expected images in London 2019 post"
+
+    imgs.each do |img|
+      assert_equal "lazy", img["loading"], "Expected loading=lazy on #{img['src']}"
+      assert_equal "async", img["decoding"], "Expected decoding=async on #{img['src']}"
+      refute_empty img["width"].to_s, "Expected width attribute on #{img['src']}"
+      refute_empty img["height"].to_s, "Expected height attribute on #{img['src']}"
     end
   end
 end

@@ -18,8 +18,7 @@ TARGETS.each do |src_rel, dst_rel|
   compiled = Sass.compile(
     src,
     style: :compressed,
-    load_paths: [File.join(ROOT, "_sass")],
-    silence_deprecations: %w[import global-builtin color-functions]
+    load_paths: [File.join(ROOT, "_sass")]
   ).css
 
   current = File.exist?(dst) ? File.read(dst, encoding: "UTF-8") : nil

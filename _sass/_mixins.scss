@@ -1,3 +1,6 @@
+@use "sass:color";
+@use "sass:list";
+
 // Prefixes for loops
 $prefixes: ( "-webkit-", "" );
 
@@ -18,7 +21,7 @@ $prefixes: ( "-webkit-", "" );
 // Border-radius (cross-browser)
 /* stylelint-disable-next-line scss/at-mixin-pattern -- Disable this rule for now */
 @mixin borderRadius($size...) {
-    @if length($size) == 1 {
+    @if list.length($size) == 1 {
         @each $prefix in $prefixes {
             #{$prefix}border-radius: $size;
         }
@@ -101,12 +104,12 @@ $prefixes: ( "-webkit-", "" );
 
 // Add percentage of white to a color
 @function tint($color, $percent) {
-    @return mix(white, $color, $percent);
+    @return color.mix(white, $color, $percent);
 }
 
 // Add percentage of black to a color
 @function shade($color, $percent) {
-    @return mix(black, $color, $percent);
+    @return color.mix(black, $color, $percent);
 }
 
 %clearfix {

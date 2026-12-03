@@ -6,13 +6,13 @@
  * Description: Full SASS/CSS for a Jekyll-powered static responsive site.
  */
 
-// Imports
-@import "variables";
-@import "themes";
-@import "normalize";
-@import "media-queries";
-@import "mixins";
-@import "typography";
+@use "sass:meta";
+@use "variables" as *;
+@use "themes";
+@use "normalize";
+@use "media-queries" as *;
+@use "mixins" as *;
+@use "typography" as *;
 
 // Mixins to use:
 // Transition Prefixer:         @include transition($transition...)
@@ -51,7 +51,7 @@ body {
     transition: background-color $main-animation-timing $main-animation-function, color $main-animation-timing $main-animation-function;
 }
 
-html.ligatures {
+@supports (font-variant-ligatures: common-ligatures) {
 
     body {
         font-feature-settings: normal;
@@ -600,6 +600,13 @@ ul.posts {
         &:focus {
             color: var( --link-hover );
         }
+
+        &[aria-pressed="true"] {
+            color: var( --text-primary );
+            cursor: default;
+            font-weight: 700;
+            text-decoration: none;
+        }
     }
 
     .credits {
@@ -665,7 +672,7 @@ figure {
 }
 
 /* Final Imports */
-@import "syntax";
+@include meta.load-css("syntax");
 
 /* Media Queries */
 /* START MINS */

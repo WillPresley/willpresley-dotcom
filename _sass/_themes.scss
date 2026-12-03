@@ -3,6 +3,10 @@
  * Description: CSS Custom Properties for Light, Dark, and System themes
  */
 
+@use "sass:color";
+@use "variables" as *;
+@use "mixins" as *;
+
 @mixin theme-light {
     --bg-page: #{$offwhite};
     --text-primary: #{$body-text-color};
@@ -15,10 +19,10 @@
     --heading-h3-color: #{$orange};
 
     --link-color: #{$orange};
-    --link-hover: #{darken( $orange, $orange-link-darken )};
+    --link-hover: #{color.adjust( $orange, $lightness: -$orange-link-darken )};
     --link-more-color: #{tint( $orange, 20% )};
     --link-more-hover: #{$orange};
-    --nav-hover-border: #{darken( $orange, $orange-link-darken )};
+    --nav-hover-border: #{color.adjust( $orange, $lightness: -$orange-link-darken )};
 
     --back-to-top-bg: #{$blue};
     --back-to-top-hover: #{$blue-light};
@@ -26,7 +30,7 @@
 
     --footer-text: #{$body-text-color};
     --footer-credits-text: #{$mid-grey};
-    --footer-credits-hover: #{darken( $mid-grey, 12% )};
+    --footer-credits-hover: #{color.adjust( $mid-grey, $lightness: -12% )};
     --footer-svg-invert: 0;
 
     --code-bg: #272822;
@@ -51,7 +55,7 @@
 @mixin theme-dark {
     --bg-page: #{$dark-theme-background};
     --text-primary: #{$dark-theme-body-text};
-    --text-meta: #{darken( $dark-theme-body-text, 10% )};
+    --text-meta: #{color.adjust( $dark-theme-body-text, $lightness: -10% )};
     --border-color: #{$dark-theme-gray};
 
     --brand-color: #{$dark-theme-teal};
@@ -60,32 +64,32 @@
     --heading-h3-color: #{$dark-theme-light-gray};
 
     --link-color: #{$dark-theme-green};
-    --link-hover: #{lighten( $dark-theme-green, 10% )};
+    --link-hover: #{color.adjust( $dark-theme-green, $lightness: 10% )};
     --link-more-color: #{$dark-theme-green};
-    --link-more-hover: #{lighten( $dark-theme-green, 10% )};
-    --nav-hover-border: #{darken( $dark-theme-green, $orange-link-darken )};
+    --link-more-hover: #{color.adjust( $dark-theme-green, $lightness: 10% )};
+    --nav-hover-border: #{color.adjust( $dark-theme-green, $lightness: -$orange-link-darken )};
 
     --back-to-top-bg: #{$blue};
     --back-to-top-hover: #{$blue-light};
     --back-to-top-text: #{$offwhite};
 
     --footer-text: #{$dark-theme-light-gray};
-    --footer-credits-text: #{darken( $dark-theme-body-text, 10% )};
-    --footer-credits-hover: #{lighten( $dark-theme-green, 10% )};
+    --footer-credits-text: #{color.adjust( $dark-theme-body-text, $lightness: -10% )};
+    --footer-credits-hover: #{color.adjust( $dark-theme-green, $lightness: 10% )};
     --footer-svg-invert: 1;
 
     --code-bg: #{$black};
 
-    --isso-input-bg: #{lighten( $dark-theme-background, 7.5% )};
+    --isso-input-bg: #{color.adjust( $dark-theme-background, $lightness: 7.5% )};
     --isso-input-border: rgba( 0, 0, 0, 0.2 );
     --isso-input-shadow: 0 1px 2px rgba( 0, 0, 0, 0.1 );
     --isso-input-focus-border: #{$dark-theme-green};
-    --isso-meta-color: #{darken( $dark-theme-body-text, 10% )};
+    --isso-meta-color: #{color.adjust( $dark-theme-body-text, $lightness: -10% )};
     --isso-meta-hover: #{$dark-theme-light-gray};
-    --isso-author-color: #{darken( $dark-theme-body-text, 10% )};
-    --isso-btn-bg: #{darken( $dark-theme-background, 4% )};
-    --isso-btn-hover: #{darken( $dark-theme-background, 8% )};
-    --isso-btn-active: #{darken( $dark-theme-background, 12% )};
+    --isso-author-color: #{color.adjust( $dark-theme-body-text, $lightness: -10% )};
+    --isso-btn-bg: #{color.adjust( $dark-theme-background, $lightness: -4% )};
+    --isso-btn-hover: #{color.adjust( $dark-theme-background, $lightness: -8% )};
+    --isso-btn-active: #{color.adjust( $dark-theme-background, $lightness: -12% )};
     --isso-btn-border: #CCC;
     --isso-btn-text: #{$dark-theme-light-gray};
     --isso-preview-bg: repeating-linear-gradient( -45deg, #252629, #252629 10px, #1E1F21 10px, #1E1F21 20px );

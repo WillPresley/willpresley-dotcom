@@ -6,9 +6,8 @@
  * Description: SCSS for Isso Comment System
  */
 
-// Imports
-@import "variables";
-@import "media-queries";
+@use "variables" as *;
+@use "media-queries" as *;
 
 /* ========================================================================== */
 /* Thread heading area                                                        */

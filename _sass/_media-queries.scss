@@ -1,3 +1,5 @@
+@use "sass:math";
+
 // paranoida media queries | MIT License | github.com/paranoida/sass-mediaqueries
 // --- screen ---
 @mixin screen($resMin, $resMax) {
@@ -25,7 +27,7 @@
     @media only screen and (-webkit-min-device-pixel-ratio: $ratio),
         only screen and (min--moz-device-pixel-ratio: $ratio),
         only screen and (-o-min-device-pixel-ratio: #{$ratio}/1),
-        only screen and (min-resolution: #{round($ratio*96)}dpi),
+        only screen and (min-resolution: #{math.round($ratio * 96)}dpi),
         only screen and (min-resolution: #{$ratio}dppx) {
         @content;
     }
