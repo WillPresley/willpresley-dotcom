@@ -34,11 +34,11 @@ The more I looked into Isso, and based on some of the glowing recommendations ab
 - **Lightweight & Fast** - The embed script is under 70kb and is only loaded on pages with comments. The count script is only 35kb and is only loaded where comment counts are used. This still isn't amazing, but this keeps a total page load, with all the 'bells and whistles' (Google Analytics [soon to go as well, see Vincent Bernat's post above], Google Fonts [now loaded locally instead of from Google], etc), under 1 second from my fairly crappy work network.
 - **Respect Privacy** - Preferably while still allowing anonymous commenting.
 - **Ability to moderate comments** - Some folks knocked Isso for its lack of an admin panel/moderation queue early in its life, but it has one now, and it works well.
-- **Migration** - Very easy to [import comments](https://posativ.org/isso/docs/quickstart/#migration) (even just one!) from a [Disqus export](https://help.disqus.com/en/articles/1717164-comments-export).
+- **Migration** - Very easy to [import comments](https://isso-comments.de/docs/guides/quickstart/#migration) (even just one!) from a [Disqus export](https://help.disqus.com/en/articles/1717164-comments-export).
 
 I wanted to have a few sources for installation and configuration information, just in case. Here are the resources that I found helpful:
 
-- **The Random Bits** - [How to add Isso comments to your site](https://therandombits.com/2018/12/how-to-add-isso-comments-to-your-site/)
+- **The Random Bits** - [How to add Isso comments to your site](https://web.archive.org/web/20240524010255/https://therandombits.com/2018/12/how-to-add-isso-comments-to-your-site/)
 - **Tyler Hallada** - [Isso Comments](https://www.hallada.net/2017/11/15/isso-comments.html)
 - **Prateek Randey** - [Installing Isso](https://overiq.com/installing-isso/)
 
