@@ -101,15 +101,15 @@ jobs:
               env:
                   JEKYLL_ENV: production
               run: |
-                  TEMP_DIR="${RUNNER_TEMP:-/tmp}"
-                  bundle exec jekyll build --destination "$TEMP_DIR/_site" --trace
+                  SITE_DIR="${RUNNER_TEMP:-/tmp}/_site-${GITHUB_RUN_ID:-local}-${GITHUB_JOB:-build}"
+                  bundle exec jekyll build --destination "$SITE_DIR" --trace
 
             - name: Run Site Contract Tests
               run: |
-                  TEMP_DIR="${RUNNER_TEMP:-/tmp}"
-                  SITE_DIR="$TEMP_DIR/_site" bundle exec ruby test/site_test.rb
+                  SITE_DIR="${RUNNER_TEMP:-/tmp}/_site-${GITHUB_RUN_ID:-local}-${GITHUB_JOB:-build}"
+                  SITE_DIR="$SITE_DIR" bundle exec ruby test/site_test.rb
 
             - name: Run HTMLProofer (Internal Links & HTML)
               run: |
-                  TEMP_DIR="${RUNNER_TEMP:-/tmp}"
-                  SITE_DIR="$TEMP_DIR/_site" bundle exec ruby test/run_htmlproofer.rb
+                  SITE_DIR="${RUNNER_TEMP:-/tmp}/_site-${GITHUB_RUN_ID:-local}-${GITHUB_JOB:-build}"
+                  SITE_DIR="$SITE_DIR" bundle exec ruby test/run_htmlproofer.rb

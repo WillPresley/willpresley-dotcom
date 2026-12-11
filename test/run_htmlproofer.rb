@@ -27,8 +27,21 @@ options = {
   enforce_https: false,
   typhoeus: {
     timeout: 15,
-    connecttimeout: 10
+    connecttimeout: 10,
+    accept_encoding: ""
   }
 }
 
-HTMLProofer.check_directory(site_dir, options).run
+proofer = HTMLProofer.check_directory(site_dir, options)
+
+# Prevent html-proofer 5.2.3 from raising ArgumentError on response.body.delete!("\x00")
+# when external servers return binary or malformed UTF-8 payloads.
+proofer.before_request do |request|
+  request.on_complete do |response|
+    if response.body && !response.body.valid_encoding?
+      response.body.scrub!("")
+    end
+  end
+end
+
+proofer.run

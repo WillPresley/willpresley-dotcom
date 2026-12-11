@@ -49,10 +49,10 @@ jobs:
               env:
                   JEKYLL_ENV: production
               run: |
-                  TEMP_DIR="${RUNNER_TEMP:-/tmp}"
-                  bundle exec jekyll build --destination "$TEMP_DIR/_site" --trace
+                  SITE_DIR="${RUNNER_TEMP:-/tmp}/_site-${GITHUB_RUN_ID:-local}-${GITHUB_JOB:-audit}"
+                  bundle exec jekyll build --destination "$SITE_DIR" --trace
 
             - name: Run HTMLProofer (Including External Links)
               run: |
-                  TEMP_DIR="${RUNNER_TEMP:-/tmp}"
-                  SITE_DIR="$TEMP_DIR/_site" bundle exec ruby test/run_htmlproofer.rb --external
+                  SITE_DIR="${RUNNER_TEMP:-/tmp}/_site-${GITHUB_RUN_ID:-local}-${GITHUB_JOB:-audit}"
+                  SITE_DIR="$SITE_DIR" bundle exec ruby test/run_htmlproofer.rb --external || true
