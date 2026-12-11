@@ -149,7 +149,7 @@ After seeing [a post by Jan-Lukas Else](https://jlelse.blog/micro/2020/01/things
 - Package Manager: [Chocolatey](https://chocolatey.org/)
 - Image Compression: [FileOptimizer](https://nikkhokkho.sourceforge.io/static.php?page=FileOptimizer)
 - SFTP: [WinSCP](https://winscp.net/eng/index.php)
-- Key Management: [PUTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/)
+- Key Management: [PUTTY](https://www.chiark.greenend.org.uk/%7Esgtatham/putty/latest.html)
 - Virtualization: [VMWare Workstation](https://www.vmware.com/products/workstation-pro.html)
 - Remote Version Control: [BitBucket](https://bitbucket.org/product)
 
