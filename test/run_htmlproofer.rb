@@ -17,10 +17,11 @@ options = {
   swap_urls: {
     %r{\Ahttps?://willpresley\.com} => ""
   },
-  # Ignore third-party embed/CDN endpoints and mailto/tel links
+  # Ignore third-party embed/CDN endpoints and bot-blocking profile URLs
   ignore_urls: [
     %r{\Ahttps://comments\.willpresley\.com/},
-    %r{\Ahttps://cdn\.usefathom\.com/}
+    %r{\Ahttps://cdn\.usefathom\.com/},
+    %r{\Ahttps?://(?:www\.)?linkedin\.com/in/willpresley/?\z}
   ],
   # Enforce alt attributes on images and validate internal links/scripts
   checks: %w[Links Scripts Images],
