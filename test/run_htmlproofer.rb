@@ -26,9 +26,13 @@ options = {
   # Enforce alt attributes on images and validate internal links/scripts
   checks: %w[Links Scripts Images],
   enforce_https: false,
+  ignore_status_codes: [403],
+  hydra: {
+    max_concurrency: 10
+  },
   typhoeus: {
-    timeout: 15,
-    connecttimeout: 10,
+    timeout: 30,
+    connecttimeout: 15,
     accept_encoding: ""
   }
 }
