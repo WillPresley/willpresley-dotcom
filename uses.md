@@ -100,7 +100,6 @@ After seeing [a post by Jan-Lukas Else](https://jlelse.blog/micro/2020/01/things
 - Messages/SMS: [Android Messages](https://play.google.com/store/apps/details?id=com.google.android.apps.messaging) (with [Android Messages Desktop](https://github.com/chrisknepper/android-messages-desktop))
 - Photos: [Google Photos](https://play.google.com/store/apps/details?id=com.google.android.apps.photos), [Piktures](https://play.google.com/store/apps/details?id=com.diune.pictures)
 - Password Manager: [Bitwarden](https://play.google.com/store/apps/details?id=com.x8bit.bitwarden)
-- Other Vital Apps: [F-Droid](https://f-droid.org/), [Greenify](https://play.google.com/store/apps/details?id=com.oasisfeng.greenify), [Amazfit Tools](https://play.google.com/store/apps/details?id=cz.zdenekhorak.amazfittools), [andOTP](https://f-droid.org/packages/org.shadowice.flocke.andotp/), [Auto Dark Theme](https://play.google.com/store/apps/details?id=com.cannic.apps.automaticdarktheme), [Backdrops](https://play.google.com/store/apps/details?id=com.backdrops.wallpapers), [CoSy for Facebook](https://play.google.com/store/apps/details?id=com.michaelflisar.cosy.facebook.play), [Pushbullet](https://play.google.com/store/apps/details?id=com.pushbullet.android), [ScreenCam](https://f-droid.org/packages/com.orpheusdroid.screenrecorder/), [Solid Explorer](https://play.google.com/store/apps/details?id=pl.solidexplorer2), [Simple Scrobbler](https://f-droid.org/packages/com.adam.aslfms/), [Tasker](https://play.google.com/store/apps/details?id=net.dinglisch.android.taskerm), [Twitch 2! Contacts Formatter](https://play.google.com/store/apps/details?id=twitch.angelandroidapps.cnf2), [Wallpaper Changer](https://play.google.com/store/apps/details?id=de.j4velin.wallpaperChanger), [Wifi Analyzer](https://f-droid.org/packages/com.vrem.wifianalyzer/)
 
 </div>
 
@@ -130,7 +129,7 @@ After seeing [a post by Jan-Lukas Else](https://jlelse.blog/micro/2020/01/things
 - [YouTube Music Desktop App](https://github.com/ytmdesktop/ytmdesktop)
 - [Tweeten](https://tweetenapp.com/)
 - [Calibre](https://calibre-ebook.com/)
-- [ComicRack](http://comicrack.cyolito.com/) + [ComicVine Tagger](https://github.com/cbanack/comic-vine-scraper) (or [ComicTagger](https://github.com/comictagger/comictagger))
+- [ComicRackCE](https://github.com/maforget/ComicRackCE) + [ComicVine Tagger](https://github.com/cbanack/comic-vine-scraper) (or [ComicTagger](https://github.com/comictagger/comictagger))
 - [mp3tag](https://www.mp3tag.de/en/)
 - [Filebot](https://www.filebot.net/)
 - [notepad2-mod](https://xhmikosr.github.io/notepad2-mod/)
