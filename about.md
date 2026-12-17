@@ -21,11 +21,22 @@ During my last year of high school in Columbus, Ohio and into my first year of c
 
 ### What I Do for a Living Now
 
-In 2013 I became a professional web developer for **Electronic Vision**, a multimedia company in Athens with a long and rich history of being the most cutting-edge shop in the area. A large portion of my projects for EV were full web rebuilds for clients in one of a number of platforms including Wordpress, CommonSpot, Moodle, MantisBT, Drupal, and more. In 2016, Electronic Vision became [Red Tail Design Company](https://redtaildesign.com), which I had the fortune of helping start up and continue to help run today. We have refined our craft while expanding into woodworking, laser etching/cutting, and product development for sister company [Ohio is Home](https://ohioishome.com).
+In 2013 I became a professional web developer for **Electronic Vision**, a multimedia company in Athens with a long and rich history of being the most cutting-edge shop in the area. A large portion of my projects for EV were full web rebuilds for clients in platforms including WordPress, CommonSpot, Moodle, MantisBT, and Drupal. In 2016, Electronic Vision became [Red Tail Design Company](https://redtaildesign.com), which I helped start up and run for several years, expanding into woodworking, laser etching/cutting, and product development for sister company [Ohio is Home](https://ohioishome.com).
 
-{:.text-center-desktop}
-**[Check out my /uses](https://willpresley.com/uses){:.button} for mostly up-to-date information on the hardware, software, and tools that I use!**
+In April 2024, after years of agency work and client projects at Red Tail Design Company, I made the jump into enterprise IT infrastructure. I currently work as a Server Administrator II at Ohio University's Office of Information Technology (OIT).
 
-## About This Site
+Day to day, I work across both Linux and Windows server environments, helping manage virtualization, storage, and the automation that keeps everything running predictably. A lot of my time goes into infrastructure-as-code and repeatability: writing Ansible playbooks and Puppet configs, maintaining CI/CD pipelines, automating SSL/TLS certificate lifecycles, and helping standardize Git workflows and documentation for the team. I also enjoy mentoring student workers, recently wrapped up an internal career development and leadership program through OIT, and occasionally join guest speaking panels and keynotes at the university on AI and entrepreneurship.
 
-I plan on using this site to share all sorts of things: technical posts/articles, photos, personal blogs, my favorite projects I've worked on, and more. I plan on keeping things simple, and you won't really ever see this site get too flashy. See [my blog entry](/blog/push-then-build-jekyll-site/) for more info on how I build and deploy this blog, and click on the image in the footer to learn more about _Jekyll_, the static-site building software that generates this website.
+While my full-time focus shifted to university infrastructure, Red Tail Design Company is still around on the side. I continue to handle Linux web hosting, upgrades, and ongoing WordPress maintenance for a handful of longtime small-business and nonprofit clients, while my hands-on chapter with Ohio is Home is in the past.
+
+### Projects & Interests
+
+Outside of my day job, I still spend plenty of time tinkering. A big chunk of that goes into my homelab, which has grown from a single desktop box into a small Proxmox and ZFS cluster running containerized services for media, music, comics, retro game preservation, and everyday self-hosted utilities. You can check out my [/uses/](/uses/) page for an up-to-date rundown of the hardware, self-hosted stack, and dev tools I actually run.
+
+I also like building small, practical tools to scratch my own itches and putting them up on GitHub and Codeberg. Lately that has included custom WordPress anti-spam plugins, media and shell automation scripts, and experimenting with AI-assisted development. One recent side project I built in Google AI Studio is [ScribeNode](https://scribenode.ai.studio) ([source on GitHub](https://github.com/WillPresley/scribenode-podcast-transcription/)), a podcast transcription app that ended up being genuinely useful for working through coursework and long-form audio.
+
+When I step away from a terminal, I stay busy around Athens. I play in our local adult soccer leagues and help out on the board for the Athens Ohio Soccer Organization (AOSO). Beyond soccer, I am usually digging through lossless music libraries and live shows (a longtime love that also included years of volunteer management at Bonnaroo in the past), catching up on comics, playing PC and retro handheld games, or reading up on space exploration news.
+
+### About This Site
+
+I still plan on keeping things simple here, so you probably won't ever see this site get too flashy. It is built with Jekyll, styled with plain SCSS and minimal JavaScript, and hosted out of GitHub (after finally migrating off Bitbucket). It serves mostly as a home base for writing down fixes I might forget later, sharing small scripts and projects, and keeping track of what I am working on.
