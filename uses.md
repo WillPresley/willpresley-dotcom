@@ -20,7 +20,7 @@ After seeing [a post by Jan-Lukas Else](https://jlelse.blog/micro/2020/01/things
 
 ### Hardware
 
-* **Main Desktop ("Sonata"):** Upgraded since 2020—now running an Intel Core i7-4790K, NVIDIA GeForce RTX 3060 (12 GB), and 32 GB RAM on Windows 11 Pro with dual 1080p displays.
+* **Main Desktop ("Sonata"):** Upgraded since 2020, now running an Intel Core i7-4790K, NVIDIA GeForce RTX 3060 (12 GB), and 32 GB RAM on Windows 11 Pro with dual 1080p displays.
 * **Laptops:**
   * **Lenovo ThinkPad X13 Gen 4:** Primary work machine running Windows 11 with WSL (Debian) and Rancher Desktop, docked at home over USB-C.
   * **Lenovo ThinkPad T14s Gen 2:** Personal secondary laptop (a reliable eBay replacement for an earlier unit) with an Intel Core i7-1185G7 and 32 GB RAM running Windows 11.
@@ -40,19 +40,19 @@ Since retiring the old single-box Windows setup, the homelab has grown into a cl
 
 ### Phone
 
-* **Device & Setup:** **Google Pixel 8** running stock Android with the **Pixel Launcher**—clean, up-to-date, and tracking beta Google Play Services.
+* **Device & Setup:** **Google Pixel 8** running stock Android with the **Pixel Launcher** (clean, up-to-date, and tracking beta Google Play Services).
 * **Standout Utilities:**
-  * [WG Tunnel](https://github.com/wgtunnel/android) — Automatically brings up the home WireGuard tunnel whenever leaving trusted Wi-Fi networks.
-  * [Obtainium](https://obtainium.imranr.dev/) — Tracks and updates open-source Android APKs straight from GitHub/release pages.
-  * **Ntfy** — Push notifications from homelab services and automation scripts.
-  * **Plexamp**, **Tempus** & **YouTube Music** — Mobile playback across the self-hosted FLAC library and streaming discovery.
-  * **Tasker** & **Sleep as Android** — Long-running Android automation and sleep tracking.
+  * [WG Tunnel](https://github.com/wgtunnel/android): Automatically brings up the home WireGuard tunnel whenever leaving trusted Wi-Fi networks.
+  * [Obtainium](https://obtainium.imranr.dev/): Tracks and updates open-source Android APKs straight from GitHub/release pages.
+  * **Ntfy**: Push notifications from homelab services and automation scripts.
+  * **Plexamp**, **Tempus** & **YouTube Music**: Mobile playback across the self-hosted FLAC library and streaming discovery.
+  * **Tasker** & **Sleep as Android**: Long-running Android automation and sleep tracking.
 
 ### Software & Dev
 
 * **OS & Container Runtime:** **Windows 11 Pro** across desktop and primary laptops, paired with **WSL (Debian)** (tracking latest) and **Rancher Desktop** for Linux and container development.
 * **Terminal & Shell:** **WezTerm** (using **FiraCode Nerd Font Mono**), running **PowerShell Core (`pwsh` 7.6+)** and **Bash** (`oh-my-bash` / **Starship**).
-* **Editor, AI & Knowledge Base:** **VS Code** as primary editor (light themes on laptop panels), **Obsidian** for Markdown notes and knowledge bases, and custom AI workflows built in **Google AI Studio**—including [ScribeNode](https://scribenode.ai.studio) ([GitHub](https://github.com/WillPresley/scribenode-podcast-transcription/)), a vibe-coded podcast transcription app built to support work leadership/career development coursework.
+* **Editor, AI & Knowledge Base:** **VS Code** as primary editor (light themes on laptop panels), **Obsidian** for Markdown notes and knowledge bases, and custom AI workflows built in **Google AI Studio**, including [ScribeNode](https://scribenode.ai.studio) ([GitHub](https://github.com/WillPresley/scribenode-podcast-transcription/)), a vibe-coded podcast transcription app built to support work leadership/career development coursework.
 * **Git, Infra & Automation:** **GitHub** (personal site migrated off Bitbucket, plus GitHub Actions CI/CD), **Codeberg**, and self-hosted **Gitea**; infrastructure-as-code with **Ansible / AWX**, **Puppet**, **Renovate Bot**, and **Jekyll** (for the personal site).
 * **File & Package Management:** **Total Commander** (longtime daily driver), [Arke](https://github.com/Koimsurai/Arke/releases) (fast, Rust-based Windows file explorer), **Voidtools Everything** (1.5 beta), **WizTree**, **FreeFileSync**, and [UniGetUI](https://devolutions.net/unigetui/) for unified Windows package management.
 * **Workspace & Remote Access:** **Ferdium** (unified messaging/web apps, replacing Wavebox), **RustDesk** (self-hosted, replacing AnyDesk), **DisplayFusion**, **Microsoft PowerToys**, and **Syncthing / SyncTrayzor**.
